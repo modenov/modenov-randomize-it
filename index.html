@@ -6,6 +6,15 @@
   <meta name="theme-color" content="#f7f2e8">
   <meta name="description" content="Генератор коротких абсурдных сказок на русском языке.">
   <title>Modenov Randomize It!</title>
+  <script>
+    (() => {
+      const saved = sessionStorage.getItem('modenov-randomize-theme');
+      const theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#171c19' : '#f7f2e8';
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -63,7 +72,7 @@
         </div>
       </section>
 
-      <div class="under-card"><span>5 СПИСКОВ · 250 СЛОВ · БЕСКОНЕЧНЫЙ СЮЖЕТ</span><span class="under-decoration">НЕПРЕДСКАЗУЕМО, НО ГРАММАТИЧНО <span>↗</span></span></div>
+      <div class="under-card"><span>5 СПИСКОВ · 500 ВАРИАНТОВ · БЕСКОНЕЧНЫЙ СЮЖЕТ</span><span class="under-decoration">НЕПРЕДСКАЗУЕМО, НО ГРАММАТИЧНО <span>↗</span></span></div>
     </main>
 
     <footer class="footer"><span>© Vladimir Modenov, 2026</span><span>СОБРАНО ИЗ ЧИСТОГО АБСУРДА <span aria-hidden="true">✳</span></span></footer>
